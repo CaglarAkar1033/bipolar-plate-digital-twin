@@ -5,15 +5,15 @@ let chartInstance = null;
 let currentMode = 'electrical'; // 'electrical' or 'thermal'
 
 function estimateThreshold(aspectRatio) {
-    // Küresel dolgular (Aspect=1) için perkolasyon Python'da 0.30 olarak sabitlendi
-    let V_c = 0.30 / Math.sqrt(aspectRatio);
+    // Küresel dolgular (Aspect=1) için perkolasyon Python'da 0.3046 (30.46%) olarak sabitlendi (Makale ile senkron)
+    let V_c = 0.3046 / Math.sqrt(aspectRatio);
     if(V_c < 0.05) V_c = 0.05;
     return V_c;
 }
 
 function calculateElectConductivity(v, v_c, sigm_f, sigm_m) {
-    // Simmons mathematically derived quantum tunneling leakage limit
-    let SIMMONS_LIMIT = 3.33e-8; 
+    // Simmons mathematically derived quantum tunneling leakage limit (Makale: 1.72 x 10^-8 S/cm)
+    let SIMMONS_LIMIT = 1.72e-8; 
 
     if (v <= v_c) {
         // Kuantum tünelleme rampası (Log-Linear) - Python modeliyle %100 eşlendi
